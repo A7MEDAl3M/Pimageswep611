@@ -1,0 +1,247 @@
+/* ===== ANIMATIONS ===== */
+/* Shake animation for icons - used for attention-grabbing effects */
+.shake-anim {
+  animation: shake 0.8s;
+}
+
+/* Keyframes for shake animation - creates horizontal shaking motion */
+@keyframes shake {
+  0% { transform: translateX(10px); }
+  20% { transform: translateX(-18px); }
+  40% { transform: translateX(18px); }
+  60% { transform: translateX(-18px); }
+  80% { transform: translateX(18px); }
+  100% { transform: translateX(0); }
+}
+
+/* Dine in icon with 7rkat brkat  option 3*/
+.dinein {
+  position: static;
+  margin-right: 15px;
+  width: 40px;
+  transition: all 0.5s ease-in-out;
+}
+
+.dinein-btn:hover .dinein {
+  animation: plateSpin 0.2s linear infinite;
+  transform-origin: center; /* Spin around center */
+}
+
+@keyframes plateSpin {
+  0% { transform: rotate(0deg) scale(1.1); }
+  25% { transform: rotate(90deg) scale(1.1); }
+  50% { transform: rotate(180deg) scale(1.1); }
+  75% { transform: rotate(270deg) scale(1.1); }
+  100% { transform: rotate(360deg) scale(1.1); }
+}
+
+
+
+/* Motorcycle icon with 7rkat brkat */
+.bike {
+  position: relative;
+  margin-right: 15px;
+  width: 40px;
+  transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1); /* Smooth easing */
+}
+
+/* Calculate movement based on button width */
+.delivery-btn {
+  position: relative; /* Needed for precise positioning */
+  width: 320px; /* Your button width */
+}
+
+.delivery-btn:hover .bike {
+  transform: translateX(265px); /* 320px - 40px - 15px margin */
+  margin-right: 0; /* Remove original margin when moving */
+}
+
+
+
+/* ===== GENERAL LAYOUT ===== */
+/* Base body styles - applied to all pages */
+body {
+  background: #070707; /* Dark background */
+  margin: 0;
+  min-height: 100vh; /* Full viewport height */
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start; /* Align content to top */
+  align-items: center;
+  box-sizing: border-box;
+}
+
+/* Main logo styling for homepage */
+.logo {
+  width: 500px;
+  margin-bottom: 5px;
+  border-radius: 15px;
+}
+
+/* ===== MAIN BUTTONS CONTAINER ===== */
+/* Container for delivery and dine-in buttons on homepage */
+.main-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px; /* Space between buttons */
+  width: 320px;
+  font-style: italic;
+  align-items: center;
+}
+
+/* ===== BUTTON BASE STYLES ===== */
+/* Common styles for all main buttons */
+.main-btn {
+  background: #862222; /* Red background */
+  color: #eeeded; /* Light text */
+  border: none;
+  border-radius: 15px;
+  font-size: 2rem;
+  font-family: italic;
+  padding: 20px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.2s; /* Smooth hover effect */
+}
+
+/* Hover state for main buttons */
+.main-btn:hover {
+  background: #571616; /* Darker red on hover */
+}
+
+/* ===== BUTTON ICONS ===== */
+/* Bike and dine-in icons inside buttons */
+.bike, .dinein {
+  position: static;
+  margin-right: 15px;
+  width: 40px;
+}
+
+/* Animation for bike icon when delivery button is clicked */
+.main-btn.bike-animate .bike {
+  left: calc(100% - 60px);
+}
+
+/* ===== PULSE ANIMATION ===== */
+/* Glowing pulse effect for dine-in button */
+.dinein-animate {
+  animation: pulse 0.7s;
+}
+
+/* Keyframes for pulse animation - creates glowing ring effect */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 #fff; }  
+  70% { box-shadow: 0 0 30px 10px #fff; }
+  100% { box-shadow: 0 0 0 0 #fff; }
+}
+
+/* ===== BUTTON LINKS ===== */
+/* Remove underline from links in main buttons */
+.main-buttons a {
+  text-decoration: none;
+}
+
+/* Specific styles for dine-in button */
+.dinein-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+  color: #ffffff;
+}
+
+/* Specific styles for delivery button */
+.delivery-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+  color: #fcfcfc;
+}
+
+/* ===== FORM STYLES ===== */
+/* Container for form inputs - used on delivery and dine-in pages */
+.customer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+/* Input field styling */
+.form-rect {
+  background: #862222; /* Red background */
+  color: #ffffff; /* White text */
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  font-family: italic;
+  padding: 15px;
+  box-sizing: border-box;
+  width: 100%;
+  outline: none;
+  text-align: left;
+}
+
+/* Placeholder text styling */
+.form-rect::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+/* Focus state for input fields */
+.form-rect:focus {
+  background: #571616; /* Darker red when focused */
+}
+
+/* Form submit buttons */
+.customer-form button {
+  background: #862222;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  padding: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-family: italic;
+}
+
+/* Hover state for form buttons */
+.customer-form button:hover {
+  background: #571616;
+}
+
+/* ===== BACK ARROW ===== */
+/* Navigation arrow to return to homepage */
+.back-arrow {
+  position: fixed;
+  top: 15px;
+  left: 15px;
+  width: 35px;
+  height: 35px;
+  background: #b32e2e; /* Red background */
+  color: #fbfbfb; /* White arrow */
+  border-radius: 50%; /* Circular shape */
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  z-index: 100; /* Ensure it stays on top */
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+/* Hover state for back arrow */
+.back-arrow:hover {
+  background: #942525; /* Darker red on hover */
+}

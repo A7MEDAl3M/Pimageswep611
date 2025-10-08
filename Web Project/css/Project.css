@@ -1,0 +1,334 @@
+/* Shake animation for icons */
+.shake-anim {
+  animation: shake 0.8s;
+}
+@keyframes shake {
+  0% { transform: translateX(10px); }
+  20% { transform: translateX(-18px); }
+  40% { transform: translateX(18px); }
+  60% { transform: translateX(-18px); }
+  80% { transform: translateX(18px); }
+  100% { transform: translateX(0); }
+}
+
+/* General body and layout */
+body {
+  background: #070707;
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  box-sizing: border-box;
+}
+
+.logo {
+  width: 500px;
+  margin-bottom: 5px;
+  border-radius: 15px;
+}
+
+/* Main buttons */
+.main-buttons {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 320px;
+  font-style: italic;
+  align-items: center;
+}
+
+.main-btn {
+  background: #862222;
+  color: #eeeded;
+  border: none;
+  border-radius: 15px;
+  font-size: 2rem;
+  font-family: italic;
+  padding: 20px;
+  position: relative;
+  cursor: pointer;
+  overflow: hidden;
+  transition: background 0.2s;
+}
+
+.main-btn:hover {
+  background: #571616;
+}
+
+.bike, .dinein {
+  position: static;
+  margin-right: 15px;
+  width: 40px;
+}
+
+.main-btn.bike-animate .bike {
+  left: calc(100% - 60px);
+}
+
+.dinein-animate {
+  animation: pulse 0.7s;
+}
+
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 #fff; }  
+  70% { box-shadow: 0 0 30px 10px #fff; }
+  100% { box-shadow: 0 0 0 0 #fff; }
+}
+
+/* Main page links */
+.main-buttons a {
+  text-decoration: none;
+}
+
+.dinein-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+  color: #ffffff;
+}
+
+.delivery-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+  width: 100%;
+  text-align: center;
+  font-style: italic;
+  color: #fcfcfc;
+}
+
+/* Form input boxes */
+.customer-form {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  width: 320px;
+  margin: 0 auto;
+  box-sizing: border-box;
+}
+
+.form-rect {
+  background: #862222;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  font-family: italic;
+  padding: 15px;
+  box-sizing: border-box;
+  width: 100%;
+  outline: none;
+  text-align: left;
+}
+
+.form-rect::placeholder {
+  color: #ffffff;
+  opacity: 1;
+}
+
+.form-rect:focus {
+  background: #571616;
+}
+
+.customer-form button {
+  background: #862222;
+  color: #ffffff;
+  border: none;
+  border-radius: 20px;
+  font-size: 16px;
+  padding: 15px;
+  cursor: pointer;
+  margin-top: 10px;
+  font-family: italic;
+}
+
+.customer-form button:hover {
+  background: #571616;
+}
+
+/* ------------------------ */
+/* Delivery page specific styles */
+body.delivery-page {
+  justify-content: flex-start;
+  padding-top: 5px;
+  overflow-y: hidden;
+  position: relative; /* needed for back arrow */
+}
+
+.delivery-page .delivery-logo {
+  width: 400px;
+  margin-bottom: 5px;
+  border-radius: 15px;
+}
+
+.delivery-page .delivery-boxes {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.delivery-page .customer-form {
+  gap: 10px;
+  width: 100%;
+}
+
+.delivery-page .address-row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: nowrap;
+}
+
+.delivery-page .address-part {
+  flex: 1;
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 15px;
+  border: none;
+  background: #862222;
+  color: #ffffff;
+  outline: none;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+.delivery-page .address-part::placeholder {
+  color: #ffffff;
+}
+
+.delivery-page .address-part:focus {
+  background: #571616;
+}
+
+.delivery-page .customer-form button {
+  background: #862222;
+  color: #ffffff;
+  border-radius: 15px;
+  font-size: 1rem;
+  padding: 12px 0;
+}
+
+.delivery-page .customer-form button:hover {
+  background: #571616;
+}
+
+/* ------------------------ */
+/* Dine-in page specific styles */
+body.dinein-page {
+  justify-content: flex-start;
+  padding-top: 5px;
+  overflow-y: hidden;
+  position: relative;
+}
+
+.dinein-page .dinein-logo {
+  width: 400px;
+  margin-bottom: 5px;
+  border-radius: 15px;
+}
+
+.dinein-page .dinein-boxes {
+  width: 100%;
+  max-width: 320px;
+  margin: 0 auto;
+}
+
+.dinein-page .customer-form {
+  gap: 10px;
+  width: 100%;
+}
+
+.dinein-page .customer-form button {
+  background: #862222;
+  color: #ffffff;
+  border-radius: 15px;
+  font-size: 1rem;
+  padding: 12px 0;
+}
+
+.dinein-page .customer-form button:hover {
+  background: #571616;
+}
+
+/* ------------------------ */
+/* Back arrow for both pages */
+.back-arrow {
+  position: fixed;
+  top: 15px;
+  left: 15px; /* adjust for RTL if needed */
+  width: 35px;
+  height: 35px;
+  background: #b32e2e;
+  color: #fbfbfb;
+  border-radius: 50%;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-size: 1.5rem;
+  text-decoration: none;
+  z-index: 100;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.back-arrow:hover {
+  background: #942525;
+}
+.dinein-page .back-arrow {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 50px;  /* adjust size as needed */
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100; /* stay on top */
+}
+
+.dinein-page .back-arrow img {
+    width: 100%;
+    height: auto;
+}
+
+/* Back arrow for both Dine-in */
+.back-arrow {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 40px;  /* adjust size as needed */
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100; /* stay on top of other content */
+}
+
+.back-arrow img {
+    width: 100%;
+    height: auto;
+}
+/* Back arrow for Delivery pages */
+.back-arrow {
+    position: absolute;
+    top: 15px;
+    left: 15px;
+    width: 50px;  /* adjust size as needed */
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 100; /* stay on top of other content */
+}
+
+.back-arrow img {
+    width: 100%;
+    height: auto;
+}
+
+

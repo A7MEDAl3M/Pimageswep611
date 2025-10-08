@@ -1,0 +1,95 @@
+/* ===== DELIVERY PAGE LAYOUT ===== */
+/* Body styles specific to delivery page */
+body.delivery-page {
+  justify-content: flex-start; /* Align content to top */
+  padding-top: 5px;
+  overflow-y: hidden; /* Prevent vertical scrolling */
+  position: relative; /* Needed for absolute positioning of back arrow */
+}
+
+/* Smaller logo for delivery page */
+.delivery-page .delivery-logo {
+  width: 400px; /* Smaller than homepage logo */
+  margin-bottom: 5px;
+  border-radius: 15px;
+}
+
+/* Container for delivery form elements */
+.delivery-page .delivery-boxes {
+  width: 100%;
+  max-width: 320px; /* Limit maximum width */
+  margin: 0 auto; /* Center the container */
+}
+
+/* Form styling specific to delivery page */
+.delivery-page .customer-form {
+  gap: 10px; /* More space between form elements */
+  width: 100%;
+}
+
+/* ===== ADDRESS INPUT ROW ===== */
+/* Container for street number and street name inputs */
+.delivery-page .address-row {
+  display: flex;
+  gap: 10px; /* Space between input fields */
+  flex-wrap: nowrap; /* Keep inputs on same line */
+}
+
+/* Individual address input fields */
+.delivery-page .address-part {
+  flex: 1; /* Equal width for both inputs */
+  padding: 12px;
+  font-size: 14px;
+  border-radius: 15px;
+  border: none;
+  background: #862222; /* Red background */
+  color: #ffffff; /* White text */
+  outline: none;
+  text-align: left;
+  box-sizing: border-box;
+}
+
+/* Placeholder styling for address inputs */
+.delivery-page .address-part::placeholder {
+  color: #ffffff;
+}
+
+/* Focus state for address inputs */
+.delivery-page .address-part:focus {
+  background: #571616; /* Darker red when focused */
+}
+
+/* ===== DELIVERY FORM BUTTON ===== */
+/* Submit button for delivery form */
+.delivery-page .customer-form button {
+  background: #862222;
+  color: #ffffff;
+  border-radius: 15px;
+  font-size: 1rem;
+  padding: 12px 0; /* Vertical padding only */
+}
+
+/* Hover state for delivery form button */
+.delivery-page .customer-form button:hover {
+  background: #571616;
+}
+
+/* ===== DELIVERY PAGE BACK ARROW ===== */
+/* Back arrow positioning for delivery page */
+.delivery-page .back-arrow {
+  position: absolute; /* Position relative to delivery page */
+  top: 15px;
+  left: 15px;
+  width: 50px; /* Larger than default back arrow */
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100; /* Ensure it stays on top */
+}
+
+/* Back arrow image sizing */
+.delivery-page .back-arrow img {
+  width: 100%;
+  height: auto;
+}

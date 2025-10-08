@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+    <meta charset="UTF-8">
+    <title>Delivery Log In</title>
+    <link rel="stylesheet" href="css/delivery.css">
+    <link rel="stylesheet" href="css/home.css">
+</head>
+<body class="delivery-page">
+
+    <!-- Back arrow to go to main page -->
+    <a href="home.html" class="back-arrow">
+        <img src="Pimages/left-arrow.png" alt="back">
+    </a>
+
+    <img src="Pimages/mainlogo.png" alt="rest logo" class="delivery-logo">
+    <div class="delivery-boxes">
+        <form class="customer-form">
+            <input type="text" class="form-rect" placeholder="Your Full Name" required>
+            <input type="tel" class="form-rect" placeholder="Your Phone Number" required>
+            <input type="text" class="form-rect" placeholder="Your Email" required>
+            
+
+            <!-- Address divided into 3 small boxes -->
+            <div class="address-row">
+                <input type="text" class="form-rect address-part" placeholder="House" required>
+                <input type="text" class="form-rect address-part" placeholder="Road" required>
+                <input type="text" class="form-rect address-part" placeholder="Block" required>
+            </div>
+
+            <button type="submit">Submit</button>
+        </form>
+    </div>
+</body>
+</html>
+<script src="script.js"></script>

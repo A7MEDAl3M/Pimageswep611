@@ -1,0 +1,83 @@
+/* ===== DINE-IN PAGE LAYOUT ===== */
+/* Body styles specific to dine-in page */
+body.dinein-page {
+  justify-content: flex-start; /* Align content to top */
+  padding-top: 5px;
+  overflow-y: hidden; /* Prevent vertical scrolling */
+  position: relative; /* Needed for absolute positioning of back arrow */
+}
+
+/* Smaller logo for dine-in page */
+.dinein-page .dinein-logo {
+  width: 400px; /* Smaller than homepage logo */
+  margin-bottom: 5px;
+  border-radius: 15px;
+}
+
+/* Container for dine-in form elements */
+.dinein-page .dinein-boxes {
+  width: 100%;
+  max-width: 320px; /* Limit maximum width */
+  margin: 0 auto; /* Center the container */
+}
+
+/* Form styling specific to dine-in page */
+.dinein-page .customer-form {
+  gap: 10px; /* More space between form elements */
+  width: 100%;
+}
+
+/* ===== DINE-IN FORM BUTTON ===== */
+/* Submit button for dine-in form */
+.dinein-page .customer-form button {
+  background: #862222;
+  color: #ffffff;
+  border-radius: 15px;
+  font-size: 1rem;
+  padding: 12px 0; /* Vertical padding only */
+}
+
+/* Hover state for dine-in form button */
+.dinein-page .customer-form button:hover {
+  background: #571616;
+}
+
+/* ===== DINE-IN PAGE BACK ARROW ===== */
+/* Back arrow positioning for dine-in page */
+.dinein-page .back-arrow {
+  position: absolute; /* Position relative to dine-in page */
+  top: 15px;
+  left: 15px;
+  width: 50px; /* Larger than default back arrow */
+  height: 50px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100; /* Ensure it stays on top */
+}
+
+/* Back arrow image sizing */
+.dinein-page .back-arrow img {
+  width: 100%;
+  height: auto;
+}
+
+/* Dine in icon with 7rkat brkat */
+.dinein {
+  position: static;
+  margin-right: 15px;
+  width: 40px;
+  transition: all 0.5s ease-in-out;
+}
+
+.dinein-btn:hover .dinein {
+  animation: foodPop 0.8s ease-in-out;
+}
+
+@keyframes foodPop {
+  0% { transform: scale(1) rotate(0deg); }
+  25% { transform: scale(1.2) rotate(-10deg); }
+  50% { transform: scale(1.3) rotate(10deg); }
+  75% { transform: scale(1.2) rotate(-5deg); }
+  100% { transform: scale(1.1) rotate(0deg); }
+}
